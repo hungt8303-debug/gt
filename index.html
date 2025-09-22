@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lãnh địa của Hưng</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome Icons -->
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body class="bg-gray-100 font-sans leading-relaxed">
+  <!-- Header -->
+  <header class="bg-white shadow sticky top-0 z-50">
+    <div class="max-w-5xl mx-auto flex justify-between items-center p-4">
+      <h1 class="text-xl font-bold text-blue-600">Lãnh địa của Hưng</h1>
+      <nav class="space-x-4 hidden sm:flex">
+        <a href="#about" class="hover:text-blue-600">Giới thiệu</a>
+        <a href="#hobbies" class="hover:text-blue-600">Sở thích</a>
+        <a href="#links" class="hover:text-blue-600">Liên kết</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto p-6">
+    <!-- Phần Giới thiệu -->
+    <section id="about" class="text-center mb-16">
+      <img src="assets/profile.jpg" alt="Ảnh chân dung của Trần Hữu Khánh Hưng" class="w-32 h-32 rounded-full mx-auto mb-4 shadow-lg">
+      <h2 class="text-3xl font-bold">Trần Hữu Khánh Hưng</h2>
+      <p class="text-gray-600">Thích nghịch ngu và chơi dại.</p>
+    </section>
+
+    <!-- Phần Sở thích -->
+    <section id="hobbies" class="mb-16">
+      <h2 class="text-2xl font-semibold text-center mb-8">Sở Thích</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+        <div class="bg-white p-6 rounded-lg shadow-md text-center hover:shadow-xl transition">
+          <i class="fas fa-code text-4xl text-blue-500 mb-3"></i>
+          <h3 class="text-lg font-medium">Chơi game</h3>
+          <p class="text-gray-600">Chơi đến khi nào tắt thở.</p>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow-md text-center hover:shadow-xl transition">
+          <i class="fas fa-book text-4xl text-green-500 mb-3"></i>
+          <h3 class="text-lg font-medium">Đọc sách</h3>
+          <p class="text-gray-600">Thích sách khoa học viễn tưởng và phát triển bản thân.</p>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow-md text-center hover:shadow-xl transition">
+          <i class="fas fa-hiking text-4xl text-orange-500 mb-3"></i>
+          <h3 class="text-lg font-medium">Du lịch</h3>
+          <p class="text-gray-600">Khám phá thiên nhiên và văn hoá mới.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Phần Liên kết -->
+    <section id="links" class="text-center mb-16">
+      <h2 class="text-2xl font-semibold mb-6">Liên Kết</h2>
+      <div class="flex justify-center space-x-6">
+        <a href="https://www.facebook.com/tranhuukhanhhung" target="_blank" class="text-blue-600 hover:text-blue-800 flex items-center space-x-2">
+    <i class="fab fa-facebook text-3xl"></i>
+    <span>Facebook</span>
+</a>
+<a href="https://github.com/hungt8303-debug" target="_blank" class="text-gray-800 hover:text-gray-600 flex items-center space-x-2">
+    <i class="fab fa-github text-3xl"></i>
+    <span>GitHub</span>
+</a>
+<a href="https://www.youtube.com/@HungTran-ye4zs" target="_blank" class="text-blue-700 hover:text-blue-900 flex items-center space-x-2">
+    <i class="fab fa-linkedin text-3xl"></i>
+    <span>youtube</span>
+</a>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t py-4 text-center text-gray-600">
+    © <span id="year"></span> Trần Hữu Khánh Hưng. Made with ❤️
+  </footer>
+
+  <script>
+    // hiện năm hiện tại
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
