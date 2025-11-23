@@ -1,86 +1,233 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lãnh địa của Hưng</title>
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Font Awesome Icons -->
-  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<title>Trường Đại học Khoa học - Đại học Huế</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+/* ====================== RESET & FONT ====================== */
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Segoe UI',Arial,sans-serif;line-height:1.6;color:#333;background:#f4f6f9;}
+a{text-decoration:none;color:inherit;}
+img{max-width:100%;display:block;}
+ul{list-style:none;}
+
+/* ====================== HEADER ====================== */
+header{background:linear-gradient(to right,#003366,#004489);color:#fff;padding:8px 0;font-size:14px;}
+.topbar{max-width:1200px;margin:0 auto;padding:0 20px;display:flex;justify-content:space-between;align-items:center;}
+.topbar a{color:#bbd4f0;}
+
+.logo-menu{background:#002244;color:#fff;padding:20px 0;}
+.container{max-width:1200px;margin:0 auto;padding:0 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;}
+.logo-menu h1{font-size:28px;font-weight:bold;}
+.main-menu ul{display:flex;gap:30px;flex-wrap:wrap;}
+.main-menu a{color:#fff;font-weight:500;transition:0.3s;}
+.main-menu a:hover{color:#ff9900;}
+
+/* ====================== BANNER ====================== */
+.banner{background:#001133 url('BaiThucHanh03/images/background.png') center/cover no-repeat;position:relative;padding:60px 0;color:#fff;}
+.banner::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.55);}
+.banner .container{position:relative;z-index:2;display:flex;gap:40px;align-items:center;flex-wrap:wrap;}
+.banner-img{flex:1;min-width:300px;}
+.banner-img img{border-radius:12px;box-shadow:0 15px 35px rgba(0,0,0,0.5);}
+.banner-form{flex:1;min-width:300px;background:rgba(0,40,80,0.9);padding:30px;border-radius:12px;}
+.banner-form h2{font-size:28px;margin-bottom:20px;color:#ff9900;}
+.form-group{margin-bottom:15px;}
+.form-group input,.form-group textarea{width:100%;padding:12px;border:none;border-radius:5px;font-size:16px;}
+.btn-submit{background:#ff6600;color:#fff;padding:12px 30px;border:none;border-radius:5px;font-weight:bold;cursor:pointer;transition:0.3s;}
+.btn-submit:hover{background:#e65100;}
+
+/* ====================== MAIN ====================== */
+main{padding:50px 0;background:#fff;}
+.content-grid{max-width:1200px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:30px;}
+.box{background:#fff;padding:25px;border-radius:10px;box-shadow:0 3px 15px rgba(0,0,0,0.08);}
+.box h3{font-size:22px;margin-bottom:20px;color:#003366;border-bottom:3px solid #ff9900;padding-bottom:8px;position:relative;}
+.box h3:after{content:'';position:absolute;bottom:-3px;left:0;width:50px;height:3px;background:#ff9900;}
+
+.news-item{margin-bottom:18px;padding-bottom:15px;border-bottom:1px dashed #ddd;}
+.news-item:last-child{border:none;}
+.date{font-size:13px;color:#777;margin-bottom:5px;}
+.news-item h4 a{color:#003366;font-weight:600;font-size:15px;}
+.news-item h4 a:hover{color:#ff6600;}
+
+/* Quick links */
+.quick-links{background:#002244;color:#fff;}
+.quick-links h3{color:#ff9900;}
+.quick-links a:hover{color:#ff9900;}
+
+/* Gương mặt & Thư viện ảnh */
+.section-title{text-align:center;font-size:28px;color:#003366;margin:60px 0 40px;}
+.students{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:25px;text-align:center;margin-top:20px;}
+.student img{width:130px;height:130px;border-radius:50%;object-fit:cover;margin:0 auto 10px;border:5px solid #ff9900;}
+.student h4{color:#003366;}
+
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;margin-top:20px;}
+.gallery-grid img{border-radius:8px;}
+
+/* ====================== FOOTER ====================== */
+footer{background:#001f3f;color:#bbd4f0;padding:60px 0 30px;}
+.footer-grid{max-width:1200px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:2fr 1fr 2fr;gap:40px;}
+.footer-grid h4{color:#ff9900;margin-bottom:20px;font-size:18px;}
+.footer-grid a:hover{color:#ff9900;}
+.copyright{text-align:center;margin-top:50px;padding-top:20px;border-top:1px solid #334455;color:#7799bb;font-size:14px;}
+
+/* ====================== RESPONSIVE ====================== */
+@media (max-width:992px){
+    .content-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr;}
+    .banner .container{flex-direction:column;text-align:center;}
+}
+@media (max-width:768px){
+    .main-menu ul{flex-direction:column;gap:15px;text-align:center;}
+    .logo-menu .container{flex-direction:column;text-align:center;}
+}
+</style>
 </head>
-<body class="bg-gray-100 font-sans leading-relaxed">
-  <!-- Header -->
-  <header class="bg-white shadow sticky top-0 z-50">
-    <div class="max-w-5xl mx-auto flex justify-between items-center p-4">
-      <h1 class="text-xl font-bold text-blue-600">Lãnh địa của Hưng</h1>
-      <nav class="space-x-4 hidden sm:flex">
-        <a href="#about" class="hover:text-blue-600">Giới thiệu</a>
-        <a href="#hobbies" class="hover:text-blue-600">Sở thích</a>
-        <a href="#links" class="hover:text-blue-600">Liên kết</a>
-      </nav>
+<body>
+
+<!-- Header -->
+<header>
+    <div class="topbar">
+        <div>Liên hệ: 0234.3822.379</div>
+        <div>nguyendai@huaf.edu.vn | Sinh viên | Khoa-Phòng | Tuyển sinh</div>
     </div>
-  </header>
+</header>
 
-  <main class="max-w-5xl mx-auto p-6">
-    <!-- Phần Giới thiệu -->
-    <section id="about" class="text-center mb-16">
-      <img src="assets/profile.jpg" alt="Ảnh chân dung của Trần Hữu Khánh Hưng" class="w-32 h-32 rounded-full mx-auto mb-4 shadow-lg">
-      <h2 class="text-3xl font-bold">Trần Hữu Khánh Hưng</h2>
-      <p class="text-gray-600">Thích nghịch ngu và chơi dại.</p>
-    </section>
+<div class="logo-menu">
+    <div class="container">
+        <h1>TRƯỜNG ĐẠI HỌC KHOA HỌC HUẾ</h1>
+        <nav class="main-menu">
+            <ul>
+                <li><a href="#">Trang chủ</a></li>
+                <li><a href="#">Giới thiệu</a></li>
+                <li><a href="#">Tin tức - thông báo</a></li>
+                <li><a href="#">Sự kiện</a></li>
+                <li><a href="#">Bài viết</a></li>
+                <li><a href="#">Tuyển dụng</a></li>
+                <li><a href="#">Liên hệ</a></li>
+            </ul>
+        </nav>
+    </div>
+</div>
 
-    <!-- Phần Sở thích -->
-    <section id="hobbies" class="mb-16">
-      <h2 class="text-2xl font-semibold text-center mb-8">Sở Thích</h2>
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
-        <div class="bg-white p-6 rounded-lg shadow-md text-center hover:shadow-xl transition">
-          <i class="fas fa-code text-4xl text-blue-500 mb-3"></i>
-          <h3 class="text-lg font-medium">Chơi game</h3>
-          <p class="text-gray-600">Chơi đến khi nào tắt thở.</p>
+<!-- Banner -->
+<section class="banner">
+    <div class="container">
+        <div class="banner-img">
+            <img src="BaiThucHanh_03/images/about-us.jpg"  alt="Sinh viên">
         </div>
-        <div class="bg-white p-6 rounded-lg shadow-md text-center hover:shadow-xl transition">
-          <i class="fas fa-book text-4xl text-green-500 mb-3"></i>
-          <h3 class="text-lg font-medium">Đọc sách</h3>
-          <p class="text-gray-600">Thích sách khoa học viễn tưởng và phát triển bản thân.</p>
+        <div class="banner-form">
+            <h2>Hãy kết nối với chúng tôi!</h2>
+            <form>
+                <div class="form-group"><input type="text" placeholder="Họ và tên"></div>
+                <div class="form-group"><input type="email" placeholder="Email"></div>
+                <div class="form-group"><input type="text" placeholder="Địa chỉ"></div>
+                <button type="submit" class="btn-submit">Gửi thông tin</button>
+            </form>
         </div>
-        <div class="bg-white p-6 rounded-lg shadow-md text-center hover:shadow-xl transition">
-          <i class="fas fa-hiking text-4xl text-orange-500 mb-3"></i>
-          <h3 class="text-lg font-medium">Du lịch</h3>
-          <p class="text-gray-600">Khám phá thiên nhiên và văn hoá mới.</p>
+    </div>
+</section>
+
+<!-- Main Content -->
+<main>
+    <div class="content-grid">
+        <!-- Tin tức -->
+        <div class="box news-events">
+            <h3>Tin tức</h3>
+            <div class="news-item"><span class="date">09-03-2022</span><h4><a href="#">Trường Đại học Khoa học Huế tiếp và làm việc với đoàn chuyên gia...</a></h4></div>
+            <div class="news-item"><span class="date">25-02-2022</span><h4><a href="#">Hội nghị khoa học trẻ lần thứ XII năm 2022</a></h4></div>
+            <div class="news-item"><span class="date">04-01-2022</span><h4><a href="#">Đội tuyển HUSC đạt giải cao tại cuộc thi ACM/ICPC 2022</a></h4></div>
         </div>
-      </div>
-    </section>
 
-    <!-- Phần Liên kết -->
-    <section id="links" class="text-center mb-16">
-      <h2 class="text-2xl font-semibold mb-6">Liên Kết</h2>
-      <div class="flex justify-center space-x-6">
-        <a href="https://www.facebook.com/tranhuukhanhhung" target="_blank" class="text-blue-600 hover:text-blue-800 flex items-center space-x-2">
-    <i class="fab fa-facebook text-3xl"></i>
-    <span>Facebook</span>
-</a>
-<a href="https://github.com/hungt8303-debug" target="_blank" class="text-gray-800 hover:text-gray-600 flex items-center space-x-2">
-    <i class="fab fa-github text-3xl"></i>
-    <span>GitHub</span>
-</a>
-<a href="https://www.youtube.com/@HungTran-ye4zs" target="_blank" class="text-blue-700 hover:text-blue-900 flex items-center space-x-2">
-    <i class="fab fa-linkedin text-3xl"></i>
-    <span>youtube</span>
-</a>
+        <!-- Sự kiện -->
+        <div class="box">
+            <h3>Sự kiện</h3>
+            <p style="text-align:center;margin:20px 0;"><img src="https://via.placeholder.com/80x80/003366/fff?text=26" alt=""><br><b>THÁNG 2</b><br>Hue Information and Communication Technology Challenge</p>
+            <p style="text-align:center;margin:20px 0;"><img src="https://via.placeholder.com/80x80/003366/fff?text=22" alt=""><br><b>THÁNG 5</b><br>Hội nghị quốc tế về biến đổi khí hậu và bảo vệ môi trường</p>
+            <p style="text-align:center;margin:20px 0;"><img src="https://via.placeholder.com/80x80/003366/fff?text=28" alt=""><br><b>THÁNG 9</b><br>Hội nghị quốc gia về Công nghệ thông tin và truyền thông</p>
+        </div>
 
-      </div>
-    </section>
-  </main>
+        <!-- Sứ mạng & Quick links -->
+        <div class="box quick-links">
+            <h3>Đào tạo & Hỗ trợ</h3>
+            <h4 style="color:#ff9900;margin:20px 0 10px;">Đào tạo đại học</h4>
+            <ul>
+                <li>• Công nghệ thông tin</li>
+                <li>• Kỹ thuật phần mềm</li>
+                <li>• Khoa học máy tính & dữ liệu</li>
+                <li>• Hệ thống thông tin</li>
+                <li>• Công nghệ sinh học</li>
+            </ul>
+            <h4 style="color:#ff9900;margin:25px 0 10px;">Đào tạo sau đại học</h4>
+            <ul>
+                <li>• Thạc sĩ Công nghệ thông tin</li>
+                <li>• Tiến sĩ Khoa học máy tính</li>
+            </ul>
+        </div>
+    </div>
 
-  <!-- Footer -->
-  <footer class="bg-white border-t py-4 text-center text-gray-600">
-    © <span id="year"></span> Trần Hữu Khánh Hưng. Made with ❤️
-  </footer>
+    <!-- Gương mặt tiêu biểu -->
+    <h2 class="section-title">Gương mặt tiêu biểu</h2>
+    <div class="students">
+        <div class="student">
+            <img src="BaiThucHanh_03/images/guong-mat-tieu-bieu-01.jpg" alt="">
+            <h4>Trần Thị Thảo Mai</h4>
+            <p>Giải nhất Olympic Tin học 2022</p>
+        </div>
+        <div class="student">
+           <img src="BaiThucHanh_03/images/guong-mat-tieu-bieu-02.jpg" alt="">
+            <h4>Hồ Văn Hoàng Minh</h4>
+            <p>Huy chương vàng ICPC Asia 2022</p>
+        </div>
+        <!-- Thêm nhiều hơn nếu cần -->
+    </div>
 
-  <script>
-    // hiện năm hiện tại
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
+    <!-- Thư viện ảnh -->
+    <h2 class="section-title">Thư viện ảnh</h2>
+    <div class="gallery-grid">
+        <img src="BaiThucHanh_03/images/image-01.jpg" alt="">
+        <img src="BaiThucHanh_03/images/image-02.jpg" alt="">
+        <img src="BaiThucHanh_03/images/image-03.jpg" alt="">
+        <img src="BaiThucHanh_03/images/image-04.jpg" alt="">
+        <img src="BaiThucHanh_03/images/image-05.jpg" alt="">
+        <img src="BaiThucHanh_03/images/image-06.jpg" alt="">
+        <img src="BaiThucHanh_03/images/image-07.jpg" alt="">
+        <img src="BaiThucHanh_03/images/image-08.jpg" alt="">
+        <img src="BaiThucHanh_03/images/image-09.jpg" alt="">
+        <img src="BaiThucHanh_03/images/image-10.jpg" alt="">
+        <img src="BaiThucHanh_03/images/image-11.jpg" alt="">
+        <img src="BaiThucHanh_03/images/image-12.jpg" alt="">
+        <img src="BaiThucHanh_03/images/image-13.jpg" alt="">
+        <img src="BaiThucHanh_03/images/image-14.jpg" alt="">
+        
+    </div>
+</main>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-grid">
+        <div>
+            <h4>Thông tin liên hệ</h4>
+            <p>Trường Đại học Khoa học Huế<br>77 Nguyễn Huệ, TP. Huế<br>Điện thoại: (0234) 3822 379<br>Email: office@husc.edu.vn</p>
+        </div>
+        <div>
+            <h4>Liên kết</h4>
+            <ul>
+                <li><a href="#">• Trang đào tạo đại học</a></li>
+                <li><a href="#">• Trang đào tạo sau đại học</a></li>
+                <li><a href="#">• Thư viện điện tử</a></li>
+                <li><a href="#">• Cựu sinh viên</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>Giới thiệu</h4>
+            <p>Trường Đại học Khoa học – Đại học Huế là thành viên của Đại học Huế, được thành lập năm 1994... (mô tả dài)</p>
+        </div>
+    </div>
+    <div class="copyright">
+        © 2025 Trường Đại học Khoa học Huế. All rights reserved.
+    </div>
+</footer>
+
 </body>
 </html>

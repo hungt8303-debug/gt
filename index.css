@@ -1,0 +1,227 @@
+/* ====================== RESET & BASE ====================== */
+*,
+*::before,
+*::after { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Segoe UI',Tahoma,Arial,sans-serif; line-height:1.6; color:#333; background:#f4f6f9; }
+img { max-width:100%; display:block; }
+a { text-decoration:none; color:inherit; }
+ul { list-style:none; }
+.container { max-width:1200px; margin:0 auto; padding:0 20px; }
+
+/* ====================== HEADER ====================== */
+header {
+    background:linear-gradient(to right,#003366,#004489);
+    color:#fff;
+    font-size:14px;
+}
+.topbar {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:8px 20px;
+}
+.topbar a { color:#bbd4f0; }
+
+.logo-menu {
+    background:#002244;
+    padding:20px 0;
+}
+.logo-menu .container {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+}
+.logo-menu h1 {
+    font-size:28px;
+    font-weight:bold;
+    letter-spacing:1px;
+}
+.main-menu ul {
+    display:flex;
+    gap:32px;
+    flex-wrap:wrap;
+}
+.main-menu a {
+    color:#fff;
+    font-weight:500;
+    transition:color .3s;
+}
+.main-menu a:hover { color:#ff9900; }
+
+/* ====================== BANNER ====================== */
+.banner {
+    position:relative;
+    background:#001133 center/cover no-repeat;
+    color:#fff;
+    padding:70px 0;
+}
+.banner::before {
+    content:''; position:absolute; inset:0;
+    background:rgba(0,0,0,0.55);
+}
+.banner .container {
+    position:relative;
+    z-index:2;
+    display:flex;
+    gap:50px;
+    align-items:center;
+    flex-wrap:wrap;
+}
+.banner-img { flex:1; min-width:300px; }
+.banner-img img {
+    border-radius:12px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.5);
+}
+.banner-form {
+    flex:1;
+    min-width:320px;
+    background:rgba(0,45,90,0.92);
+    padding:35px;
+    border-radius:12px;
+}
+.banner-form h2 {
+    font-size:28px;
+    color:#ff9900;
+    margin-bottom:20px;
+}
+.form-group { margin-bottom:16px; }
+.form-group input,
+.form-group textarea {
+    width:100%;
+    padding:12px 15px;
+    border:none;
+    border-radius:6px;
+    font-size:16px;
+}
+.btn-submit {
+    background:#ff6600;
+    color:#fff;
+    padding:12px 32px;
+    border:none;
+    border-radius:6px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+.btn-submit:hover { background:#e65100; }
+
+/* ====================== MAIN CONTENT ====================== */
+main { padding:60px 0; background:#fff; }
+.content-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:35px;
+    margin-bottom:60px;
+}
+.box {
+    background:#fff;
+    padding:28px;
+    border-radius:10px;
+    box-shadow:0 4px 20px rgba(0,0,0,0.07);
+}
+.box h3 {
+    font-size:22px;
+    color:#003366;
+    margin-bottom:20px;
+    padding-bottom:10px;
+    border-bottom:3px solid #ff9900;
+    position:relative;
+}
+.box h3::after {
+    content:''; position:absolute; left:0; bottom:-3px;
+    width:60px; height:3px; background:#ff9900;
+}
+
+/* Tin tức */
+.news-item {
+    padding-bottom:18px;
+    margin-bottom:18px;
+    border-bottom:1px dashed #ddd;
+}
+.news-item:last-child { border:none; margin-bottom:0; }
+.date { font-size:13px; color:#777; display:block; margin-bottom:6px; }
+.news-item h4 a {
+    color:#003366;
+    font-weight:600;
+    font-size:15px;
+    line-height:1.4;
+}
+.news-item h4 a:hover { color:#ff6600; }
+
+/* Quick links - Đào tạo */
+.quick-links { background:#002244; color:#fff; }
+.quick-links h3 { color:#ff9900; }
+.quick-links h4 { color:#ff9900; margin:25px 0 12px 0; font-size:17px; }
+.quick-links ul { margin-top:10px; }
+.quick-links li { padding:6px 0; }
+.quick-links a:hover { color:#ff9900; }
+
+/* Section title */
+.section-title {
+    text-align:center;
+    font-size:28px;
+    color:#003366;
+    margin:70px 0 40px;
+}
+
+/* Gương mặt tiêu biểu */
+.students {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:30px;
+    text-align:center;
+}
+.student img {
+    width:140px; height:140px;
+    border-radius:50%;
+    object-fit:cover;
+    margin:0 auto 15px;
+    border:5px solid #ff9900;
+}
+.student h4 { color:#003366; margin-bottom:8px; }
+
+/* Thư viện ảnh */
+.gallery-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(140px,1fr));
+    gap:14px;
+}
+.gallery-grid img { border-radius:8px; }
+
+/* ====================== FOOTER ====================== */
+footer {
+    background:#001f3f;
+    color:#bbd4f0;
+    padding:70px 0 30px;
+}
+.footer-grid {
+    display:grid;
+    grid-template-columns:2fr 1fr 2fr;
+    gap:50px;
+}
+.footer-grid h4 {
+    color:#ff9900;
+    margin-bottom:20px;
+    font-size:18px;
+}
+.footer-grid a:hover { color:#ff9900; }
+.copyright {
+    text-align:center;
+    margin-top:50px;
+    padding-top:25px;
+    border-top:1px solid #334455;
+    color:#7799bb;
+    font-size:14px;
+}
+
+/* ====================== RESPONSIVE ====================== */
+@media (max-width:992px) {
+    .content-grid { grid-template-columns:1fr; }
+    .footer-grid { grid-template-columns:1fr; }
+    .banner .container { flex-direction:column; text-align:center; }
+}
+@media (max-width:768px) {
+    .main-menu ul { flex-direction:column; gap:18px; text-align:center; }
+    .logo-menu .container { flex-direction:column; text-align:center; gap:15px; }
+}
